@@ -1,0 +1,32 @@
+from flask import Flask
+import random
+
+app = Flask(__name__)
+
+FACTS = [
+    "La programación es como armar rompecabezas con instrucciones.",
+    "Practicar 20 min al día rinde más que 2 horas una vez por semana.",
+    "Romper (y arreglar) cosas es parte de aprender a programar.",
+    "Leer errores con calma te hace avanzar más rápido."
+]
+
+flipper = ["Cara", "Sello"]
+
+decision = random.choice(flipper)
+
+
+@app.route("/")
+def home():
+    return "<h1>Hola Flask!</h1><p>Dato de hoy:</p><p><a href='/random'>Ir al dato</a></p><p>Lanzar una moneda:</p><p><a href='/coin'>Lanzamineto de moneda</a></p>"
+
+@app.route("/random")
+def random_fact():
+    return f"<p><strong>Otro dato:</strong> {random.choice(FACTS)}</p>"
+
+@app.route("/coin")
+def flip():
+    return f"<p><strong>Tire la moneda, cayó:</strong> {decision}</p>"
+
+if __name__ == "__name__":
+    app.run(debug=True)
+
